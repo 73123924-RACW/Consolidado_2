@@ -2,18 +2,24 @@ import sys, matplotlib.pyplot as plt, networkx as nx
 from matplotlib.patches import FancyArrowPatch
 
 # === Definición del DFA ===
-states = {"q0","q1","q2","q3","q4"}
-alphabet = {"a","b"}
+states = {"q0","q1","q2","q3","q4","q5","q6","q7"}
+alphabet = {"a","b","c"}
 delta = {("q0","a"):"q1", 
-        ("q1","a"):"q4", 
-        ("q1","b"):"q4", 
-        ("q2","a"):"q0", 
-        ("q2","b"):"q1", 
-        ("q3","b"):"q2", 
-        ("q4","a"):"q4", 
-        ("q4","b"):"q4"}
+        ("q0","b"):"q2", 
+        ("q1","a"):"q1", 
+        ("q1","b"):"q2", 
+        ("q1","c"):"q3",
+        ("q2","a"):"q2", 
+        ("q2","b"):"q1",
+        ("q2","c"):"q3", 
+        ("q3","a"):"q4", 
+        ("q4","a"):"q6", 
+        ("q4","b"):"q5",  
+        ("q5","a"):"q6", 
+        ("q5","b"):"q4", 
+        ("q6","a"):"q7"}
 
-q0, F = "q0", {"q4"}
+q0, F = "q0", {"q7"}
 
 # === Simulación ===
 def run(s):
